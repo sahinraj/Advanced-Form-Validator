@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Combine
 
 class Validator: ObservableObject {
     @Published var value: String = ""
@@ -16,6 +17,9 @@ class Validator: ObservableObject {
         self.rules = rules
     }
     
+    var isValid: Bool { rules.allSatisfy { $0.validate(value) } }
+
+    @discardableResult
     func validate() -> Bool {
         for rule in rules {
             if !rule.validate(value) {
